@@ -29,14 +29,16 @@ does not mention pstack or Cursor. That provenance lives in this README.
 - `make-bot-ui`: built on Cursor Automations. It creates a webhook routine
   with `update_state`, posts to `api2.cursor.sh`, and asks for the key with
   a `SendToUser` secret request. None of these exist outside Cursor.
-- poteto-mode's playbooks (`playbooks/*.md`, 22 files), its
-  `references/bugbot-triage.md`, and its `scripts/` (PR watcher, worktree
-  audit). poteto-mode here is a recreation that routes to skills, not to
-  playbooks (see below). Ten playbooks (Babysit, Shipping, Autopilot-full,
-  Worktree cleanup, Opening a PR, and others) name a Cursor feature, the
-  `cursor-team-kit` plugin, Bugbot, or those scripts. The other twelve
-  (Investigation, Feature, Refactoring, Perf issue, Hillclimb, Prototype,
-  and others) name none of them and could be ported in a later pass.
+- Eight of poteto-mode's 22 playbooks, plus its
+  `references/bugbot-triage.md` and `scripts/` (PR watcher, worktree audit):
+  - Babysit, Shipping, and Autopilot-full run on Bugbot, Cursor cloud
+    agents, `cursor-team-kit`, and the PR-watcher script.
+  - Autopilot-stack only amends Autopilot-full, so it cannot stand alone.
+  - Worktree cleanup relies on the worktree-audit script and Cursor's chat
+    sidebar.
+  - Authoring a skill, Eval, and Session pickup each have one Cursor-only
+    step (Cursor's `create-skill`, or its transcript path). They could be
+    adapted the way `automate-me` and `recall` were, in a later pass.
 - `agents/poteto-agent.md`: a Cursor plugin subagent persona that pins a
   Cursor model slug and finds poteto-mode under `~/.cursor/plugins/`.
   poteto-mode's `worker.md` and Subagents section replace it.
@@ -82,6 +84,7 @@ Code, writing, and workflow:
 - `typescript-best-practices`, `tdd`, `unslop`, `technical-writing`
 - `blast-radius`, `teach`, `why`, `architect`, `correct`
 - `sharpen`, `in-your-own-words`, `bro`, `ketchup-video`
+- `benchmark-checklist`, `figure-it-out`
 - `maintain-formal-verification-skill`
 
 Upstream marked `unslop` and `typescript-best-practices`
@@ -150,11 +153,6 @@ Paths and tools:
   plain text otherwise. `.cursor/skills` paths become `<skills-dir>`.
 - `ketchup`: `/visualize` is a Cursor built-in. Here it is "a charting or
   diagram tool your environment offers".
-- `benchmark-checklist`: its last section pointed at the Perf issue and
-  Hillclimb playbooks. It now describes the perf baseline and the hillclimb
-  harness directly.
-- `figure-it-out`: "when the task matches no playbook" becomes "when no
-  narrower skill fits".
 - `statechart`: the private npm package is renamed from
   `@cursor-skill/statechart` to `statechart-skill`. Nothing imports it by
   name. The test corpus's recorded TLC output still shows upstream's build
@@ -172,6 +170,25 @@ Paths and tools:
   only to skills in this repo. The Subagents section keeps upstream's
   per-role model defaults and level rules, and says how to apply them in
   Claude Code.
+
+  The Playbooks section is upstream's, listing the 14 playbooks ported to
+  `skills/poteto-mode/playbooks/`: Investigation, Bug fix, Perf issue,
+  Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring,
+  Prototype, Visual parity, Autonomous run, Pause safely, Multi-phase plan,
+  and Opening a PR. They are upstream's text with these edits:
+  - "The (matching) control skill" (`control-ui` and `control-cli` from
+    `cursor-team-kit`) becomes the project's verification skill.
+    Prototype also allows a browser driver, and Runtime forensics a
+    profiler.
+  - "Your configured *role* model (default `claude-opus-5-5-xhigh-fast`)"
+    becomes the code model from the Subagents section.
+  - Cursor's `/loop` becomes the harness's loop or scheduled-wake command
+    (`/loop` in Claude Code). Autonomous run says what to do without one,
+    and its `AskQuestion` ban becomes a ban on any tool that puts a
+    question to the human.
+  - Opening a PR: `/deslop` from `cursor-team-kit` becomes a plain cleanup
+    step, the PR tool loses Cursor's `draft: false` field, and the babysit
+    note is dropped. Investigation drops its "no babysit".
 
 ## Using these skills
 
@@ -231,6 +248,19 @@ Some skills need tools on the machine:
   than one model. Each says what to do when it cannot.
 
 ## Changelog
+
+### 0.15.43 playbooks
+
+- Ported 14 of poteto-mode's 22 playbooks with precise edits (see "What
+  was recreated, not ported"). This covers the eleven named last time
+  with no Cursor-specific terms, plus Opening a PR, Bug fix, and
+  Autonomous run, which they hand off to. Autopilot-stack, listed last
+  time, turned out to be only an amendment to the Cursor-bound
+  Autopilot-full, so it stays out.
+- poteto-mode gains upstream's Playbooks section and routes forks to the
+  Prototype playbook again.
+- `benchmark-checklist` and `figure-it-out` return to upstream's exact
+  text, because the playbooks they name now exist.
 
 ### 0.15.43 sync
 
