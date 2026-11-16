@@ -29,16 +29,13 @@ does not mention pstack or Cursor. That provenance lives in this README.
 - `make-bot-ui`: built on Cursor Automations. It creates a webhook routine
   with `update_state`, posts to `api2.cursor.sh`, and asks for the key with
   a `SendToUser` secret request. None of these exist outside Cursor.
-- Eight of poteto-mode's 22 playbooks, plus its
+- Five of poteto-mode's 22 playbooks, plus its
   `references/bugbot-triage.md` and `scripts/` (PR watcher, worktree audit):
   - Babysit, Shipping, and Autopilot-full run on Bugbot, Cursor cloud
     agents, `cursor-team-kit`, and the PR-watcher script.
   - Autopilot-stack only amends Autopilot-full, so it cannot stand alone.
   - Worktree cleanup relies on the worktree-audit script and Cursor's chat
     sidebar.
-  - Authoring a skill, Eval, and Session pickup each have one Cursor-only
-    step (Cursor's `create-skill`, or its transcript path). They could be
-    adapted the way `automate-me` and `recall` were, in a later pass.
 - `agents/poteto-agent.md`: a Cursor plugin subagent persona that pins a
   Cursor model slug and finds poteto-mode under `~/.cursor/plugins/`.
   poteto-mode's `worker.md` and Subagents section replace it.
@@ -142,8 +139,9 @@ Paths and tools:
   wherever the harness keeps this workspace's session logs, with Claude
   Code's layout spelled out (`~/.claude/projects/<slug>/<session>.jsonl`).
   Without readable transcripts, the skill uses the shared record and live
-  state alone. A pointer to the `session-pickup` playbook and Cursor's
-  "agent mode" note were reworded.
+  state alone. Cursor's "agent mode" note was reworded. Its pointer to the
+  `session-pickup` playbook is upstream's, because that playbook is now
+  ported.
 - `reflect`: copies skills to the project or user skills directory the agent
   reads instead of `.cursor/skills/`.
 - `automate-me`: Cursor's built-in `create-skill` becomes any
@@ -171,11 +169,12 @@ Paths and tools:
   per-role model defaults and level rules, and says how to apply them in
   Claude Code.
 
-  The Playbooks section is upstream's, listing the 14 playbooks ported to
+  The Playbooks section is upstream's, listing the 17 playbooks ported to
   `skills/poteto-mode/playbooks/`: Investigation, Bug fix, Perf issue,
   Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring,
-  Prototype, Visual parity, Autonomous run, Pause safely, Multi-phase plan,
-  and Opening a PR. They are upstream's text with these edits:
+  Prototype, Visual parity, Authoring a skill, Eval, Autonomous run,
+  Session pickup, Pause safely, Multi-phase plan, and Opening a PR. They
+  are upstream's text with these edits:
   - "The (matching) control skill" (`control-ui` and `control-cli` from
     `cursor-team-kit`) becomes the project's verification skill.
     Prototype also allows a browser driver, and Runtime forensics a
@@ -189,6 +188,14 @@ Paths and tools:
   - Opening a PR: `/deslop` from `cursor-team-kit` becomes a plain cleanup
     step, the PR tool loses Cursor's `draft: false` field, and the babysit
     note is dropped. Investigation drops its "no babysit".
+  - Authoring a skill: Cursor's built-in `create-skill` becomes the agent's
+    skill-authoring skill (such as Anthropic's `skill-creator`), with the
+    Agent Skills format as the fallback.
+  - Eval and Session pickup: Cursor's `agent-transcripts/` path becomes
+    wherever the harness keeps transcripts, pointing to `recall` for
+    Claude Code's layout. Eval grades from code shape alone, and says so,
+    when it can read no transcripts. Eval's `claude-opus-5-5-medium-fast`
+    dispatcher becomes Opus 5.5 at medium.
 
 ## Using these skills
 
@@ -248,6 +255,14 @@ Some skills need tools on the machine:
   than one model. Each says what to do when it cannot.
 
 ## Changelog
+
+### 0.15.43 playbooks, part 2
+
+- Ported the Authoring a skill, Eval, and Session pickup playbooks. Each
+  had one Cursor-only step (see "What was recreated, not ported").
+  poteto-mode now lists 17 playbooks.
+- `recall` gets back upstream's pointer to the Session pickup playbook.
+- Upstream is still at 0.15.43, with no pstack changes since `e559e62`.
 
 ### 0.15.43 playbooks
 
