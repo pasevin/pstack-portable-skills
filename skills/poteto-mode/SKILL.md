@@ -17,7 +17,7 @@ The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
 - Starting any agent, a subagent or a separate worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that load only when invoked, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path.
-- A fork you could settle by running something → build a throwaway probe and let its result decide instead of asking. Keep the question for a product or preference call that no experiment can settle.
+- A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first, per **principle-model-the-domain**. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - How something works → **how**. Why it is built that way → **why**. Someone wants to understand it, not a summary → **teach**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -106,6 +106,12 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
 
+## Playbooks
+
+Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into your todo list first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
+
+Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Autonomous run, Pause safely, Multi-phase plan, Opening a PR.
+
 ## What this leaves out
 
-No task-shaped playbooks ship here (bug fix, perf, PR babysitting, shipping a stack, and the rest). Route by the triggers above, and design the workflow with **figure-it-out** when none fits. No pre-commit cleanup skill, UI or CLI control skill, or dedicated subagent persona ships either. `worker.md` and the Subagents section carry this style to subagents instead.
+No playbook here babysits a PR, ships or auto-lands a stack, picks up a past session, cleans up worktrees, runs evals, or authors skills. Route those tasks by the triggers above, or design the workflow with **figure-it-out**. No pre-commit cleanup skill, UI or CLI control skill, or dedicated subagent persona ships either. Where a playbook drives the real surface, use the project's verification skill. `worker.md` and the Subagents section carry this style to subagents.
